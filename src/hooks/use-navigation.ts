@@ -39,10 +39,10 @@ const useNavigation = ({ notify, on_directory_change, on_discard }: NavigationOp
         if (error instanceof RequestFailed && error.status === 401 && get_credentials()) {
           clear_credentials();
           cache.current.clear();
-          notify('session expired — signed out', 'error');
+          notify('Session expired — signed out', 'error');
           return attempt();
         }
-        notify(`couldn't load folder: ${error?.message}`, 'error');
+        notify(`Couldn't load folder: ${error?.message}`, 'error');
       };
 
       await attempt();

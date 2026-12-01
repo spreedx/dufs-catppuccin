@@ -11,7 +11,7 @@ const ConfirmDialog = ({ title, message, confirm_label, danger, extra, on_confir
     footer={
       <>
         <button className={cx(btn.outline, btn.text)} onClick={on_cancel}>
-          cancel
+          Cancel
         </button>
         {extra}
         <button autoFocus className={cx(danger ? btn.danger : btn.primary, btn.text)} onClick={on_confirm}>

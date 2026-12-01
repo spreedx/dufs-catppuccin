@@ -66,7 +66,7 @@ const FileRow = ({ entry, href, is_selected, selecting, can_archive, on_toggle, 
           is_selected ? 'text-accent' : 'text-dim hover:text-muted',
           !selecting && 'max-sm:hidden',
         )}
-        aria-label={is_selected ? `deselect ${entry.name}` : `select ${entry.name}`}
+        aria-label={is_selected ? `Deselect ${entry.name}` : `Select ${entry.name}`}
       >
         <CheckboxIcon className="w-4 h-4" checked={is_selected} />
       </button>
@@ -97,8 +97,8 @@ const FileRow = ({ entry, href, is_selected, selecting, can_archive, on_toggle, 
           <button
             onClick={() => on_copy_link(entry)}
             className="w-7 h-7 inline-flex items-center justify-center rounded-md text-muted hover:text-text hover:bg-elevated cursor-pointer"
-            aria-label="copy link"
-            title="copy link"
+            aria-label="Copy link"
+            title="Copy link"
           >
             <LinkIcon className="w-3.5 h-3.5" />
           </button>
@@ -107,8 +107,8 @@ const FileRow = ({ entry, href, is_selected, selecting, can_archive, on_toggle, 
               href={dir ? `${url}?zip` : url}
               download={dir ? `${name}.zip` : name}
               className="w-7 h-7 inline-flex items-center justify-center rounded-md text-muted hover:text-text hover:bg-elevated"
-              aria-label={dir ? 'download as zip' : 'download'}
-              title={dir ? 'download as zip' : 'download'}
+              aria-label={dir ? 'Download as zip' : 'Download'}
+              title={dir ? 'Download as zip' : 'Download'}
             >
               <DownloadIcon className="w-3.5 h-3.5" />
             </a>
@@ -117,7 +117,7 @@ const FileRow = ({ entry, href, is_selected, selecting, can_archive, on_toggle, 
         <button
           onClick={event => on_menu(entry, ...anchor_of(event, 4))}
           className="tap w-8 h-8 max-sm:w-9 max-sm:h-9 inline-flex items-center justify-center rounded-md text-dim hover:text-text hover:bg-elevated cursor-pointer"
-          aria-label={`actions for ${entry.name}`}
+          aria-label={`Actions for ${entry.name}`}
         >
           <MoreIcon className="w-4 h-4" />
         </button>

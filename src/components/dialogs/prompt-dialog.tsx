@@ -29,7 +29,7 @@ const PromptDialog = ({ title, label, initial = '', submit_label, validate, on_s
       footer={
         <>
           <button className={cx(btn.outline, btn.text)} onClick={on_cancel}>
-            cancel
+            Cancel
           </button>
           <button className={cx(btn.primary, btn.text)} disabled={disabled} onClick={submit}>
             {submit_label}

@@ -6,12 +6,12 @@ import type { UploadPanelPropsType, UploadStatusType } from '../types';
 const DISMISS_MS = 3500;
 
 const STATUS_TEXT: Record<UploadStatusType, string> = {
-  queued: 'queued',
+  queued: 'Queued',
   active: '',
-  retrying: 'reconnecting…',
-  done: 'done',
-  error: 'failed',
-  cancelled: 'cancelled',
+  retrying: 'Reconnecting…',
+  done: 'Done',
+  error: 'Failed',
+  cancelled: 'Cancelled',
 };
 
 const UploadPanel = ({ items, rate, raised, on_cancel, on_retry, on_dismiss }: UploadPanelPropsType) => {
@@ -38,15 +38,15 @@ const UploadPanel = ({ items, rate, raised, on_cancel, on_retry, on_dismiss }: U
   const outcome = [finished && `${finished} uploaded`, failed && `${failed} failed`, cancelled && `${cancelled} cancelled`].filter(Boolean).join(' · ');
   const title = running
     ? items.length === 1
-      ? `uploading ${base_name(first.path)}`
-      : `uploading · ${finished} of ${items.length} done`
+      ? `Uploading ${base_name(first.path)}`
+      : `Uploading · ${finished} of ${items.length} done`
     : failed || cancelled
       ? outcome
-      : `uploaded ${plural(finished, 'file')}`;
+      : `Uploaded ${plural(finished, 'file')}`;
 
   const progress =
     loaded >= total
-      ? '100% · finishing…'
+      ? '100% · Finishing…'
       : rate > 0
         ? `${percent}% · ${format_bytes(rate)}/s · ${format_eta((total - loaded) / rate)}`
         : `${percent}% · ${format_bytes(loaded)} of ${format_bytes(total)}`;
@@ -55,7 +55,7 @@ const UploadPanel = ({ items, rate, raised, on_cancel, on_retry, on_dismiss }: U
     summary
   ) : reconnecting ? (
     <>
-      {percent}% · <span className="text-accent">reconnecting…</span>
+      {percent}% · <span className="text-accent">Reconnecting…</span>
     </>
   ) : (
     progress
@@ -82,21 +82,21 @@ const UploadPanel = ({ items, rate, raised, on_cancel, on_retry, on_dismiss }: U
           </div>
           <div className="text-[11px] text-dim font-mono truncate">{detail}</div>
         </div>
-        <button onClick={() => set_open(previous => !previous)} className={cx(btn.ghost, 'w-7 h-7')} aria-label={open ? 'collapse' : 'expand'} aria-expanded={open}>
+        <button onClick={() => set_open(previous => !previous)} className={cx(btn.ghost, 'w-7 h-7')} aria-label={open ? 'Collapse' : 'Expand'} aria-expanded={open}>
           <ChevronDownIcon className={cx('w-4 h-4 transition-transform duration-200', open && 'rotate-180')} />
         </button>
         {running ? (
           <button onClick={on_cancel} className={cx(btn.ghost, 'h-7 px-2')}>
-            cancel
+            Cancel
           </button>
         ) : (
           <>
             {failed > 0 && (
               <button onClick={on_retry} className={cx(btn.base, 'h-7 px-2 text-accent hover:bg-accent-dim')}>
-                retry
+                Retry
               </button>
             )}
-            <button onClick={on_dismiss} className={cx(btn.ghost, 'w-7 h-7')} aria-label="dismiss">
+            <button onClick={on_dismiss} className={cx(btn.ghost, 'w-7 h-7')} aria-label="Dismiss">
               <XIcon className="w-3.5 h-3.5" />
             </button>
           </>

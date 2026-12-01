@@ -11,18 +11,18 @@ const FileList = (props: FileListPropsType) => {
   const some = selected.size > 0 && !all;
 
   return (
-    <div role="table" aria-label="files">
+    <div role="table" aria-label="Files">
       <div role="row" className={cx(grid(selecting), 'h-9 px-3 text-[10.5px] font-medium text-dim select-none sm:sticky sm:top-28 sm:z-[5] sm:bg-bg')}>
         <button
           onClick={on_toggle_all}
           className={cx('flex cursor-pointer text-dim hover:text-muted', !selecting && 'max-sm:hidden', (all || some) && 'text-accent hover:text-accent')}
-          aria-label={all ? 'deselect all' : 'select all'}
+          aria-label={all ? 'Deselect all' : 'Select all'}
         >
           <CheckboxIcon className="w-4 h-4" checked={all} partial={some} />
         </button>
-        <SortButton sort_key="name" label="name" sort={sort} on_sort={on_sort} />
-        <SortButton sort_key="time" label="modified" sort={sort} on_sort={on_sort} className="max-sm:hidden" />
-        <SortButton sort_key="size" label="size" sort={sort} on_sort={on_sort} className="justify-self-end sm:justify-self-start" />
+        <SortButton sort_key="name" label="Name" sort={sort} on_sort={on_sort} />
+        <SortButton sort_key="time" label="Modified" sort={sort} on_sort={on_sort} className="max-sm:hidden" />
+        <SortButton sort_key="size" label="Size" sort={sort} on_sort={on_sort} className="justify-self-end sm:justify-self-start" />
         <span className={cx(selecting && 'max-sm:hidden')} />
       </div>
 

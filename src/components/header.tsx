@@ -16,7 +16,7 @@ const Header = ({ data, route, theme, search_ref, on_navigate, theme_choice, on_
             on_navigate(home_url());
           }}
           className="tap shrink-0 rounded-md p-0.5 -m-0.5 focus-visible:outline-2 focus-visible:outline-accent"
-          aria-label="home"
+          aria-label="Home"
         >
           <Logo className="w-6 h-6" />
         </a>
@@ -40,7 +40,7 @@ const Header = ({ data, route, theme, search_ref, on_navigate, theme_choice, on_
                 type="search"
                 enterKeyHint="search"
                 defaultValue={route.q}
-                placeholder={is_root(data.href) ? 'search everything' : `search in ${base_name(data.href)}`}
+                placeholder={is_root(data.href) ? 'Search everything' : `Search in ${base_name(data.href)}`}
                 onKeyDown={event => {
                   if (event.key !== 'Escape') return;
                   event.currentTarget.value = '';
@@ -71,15 +71,15 @@ const Header = ({ data, route, theme, search_ref, on_navigate, theme_choice, on_
             <button
               onClick={event => on_account(...anchor_of(event))}
               className={cx(btn.base, 'h-8 max-sm:h-9 max-sm:w-9 sm:px-2.5 text-accent bg-accent-dim hover:bg-accent/20')}
-              aria-label={`account: ${data.user}`}
+              aria-label={`Account: ${data.user}`}
             >
               <UserIcon className="w-4 h-4" />
               <span className="max-sm:hidden font-mono">{data.user}</span>
             </button>
           ) : (
-            <button onClick={on_sign_in} className={cx(btn.outline, btn.icon, 'sm:w-auto sm:px-3')} aria-label="sign in">
+            <button onClick={on_sign_in} className={cx(btn.outline, btn.icon, 'sm:w-auto sm:px-3')} aria-label="Sign in">
               <LoginIcon className="w-3.5 h-3.5" />
-              <span className="max-sm:hidden">sign in</span>
+              <span className="max-sm:hidden">Sign in</span>
             </button>
           )}
         </div>

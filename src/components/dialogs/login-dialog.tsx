@@ -20,39 +20,39 @@ const LoginDialog = ({ on_close, on_login }: LoginDialogPropsType) => {
     set_error('');
     const [failure] = await safe(on_login)(user, pass);
     if (!failure) return;
-    set_error(failure instanceof RequestFailed && failure.status === 401 ? 'wrong username or password' : failure.message);
+    set_error(failure instanceof RequestFailed && failure.status === 401 ? 'Wrong username or password' : failure.message);
     set_busy(false);
   };
 
   return (
     <Dialog
-      title="sign in"
+      title="Sign in"
       on_close={on_close}
       footer={
         <>
           <button type="button" className={cx(btn.outline, btn.text)} onClick={on_close}>
-            cancel
+            Cancel
           </button>
           <button type="submit" form="login" className={cx(btn.primary, btn.text)} disabled={!user || !pass || busy}>
-            {busy ? 'signing in…' : 'sign in'}
+            {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </>
       }
     >
-      <p className="text-muted text-[13px] -mt-1 mb-4">sign in to upload, rename and delete files.</p>
+      <p className="text-muted text-[13px] -mt-1 mb-4">Sign in to upload, rename and delete files.</p>
       <form id="login" onSubmit={event => void submit(event)} className="flex flex-col gap-2.5">
         <input
           autoFocus
           value={user}
           onChange={event => set_user(event.target.value)}
-          placeholder="username"
+          placeholder="Username"
           autoComplete="username"
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
           className={INPUT}
         />
-        <input type="password" value={pass} onChange={event => set_pass(event.target.value)} placeholder="password" autoComplete="current-password" className={INPUT} />
+        <input type="password" value={pass} onChange={event => set_pass(event.target.value)} placeholder="Password" autoComplete="current-password" className={INPUT} />
         {error && (
           <p role="alert" className="text-red text-xs">
             {error}

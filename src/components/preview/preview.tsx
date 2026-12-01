@@ -12,9 +12,9 @@ const Preview = ({ entry, url, is_admin, position, on_close, on_prev, on_next, o
     <div className="flex-1 flex flex-col min-h-0">
       <div className="sticky top-14 z-10 border-b border-border bg-bg/85 backdrop-blur-xl">
         <div className="wrap flex items-center gap-2 h-14">
-          <button onClick={on_close} className={cx(btn.outline, btn.icon, 'sm:w-auto sm:px-3')} aria-label="back to folder">
+          <button onClick={on_close} className={cx(btn.outline, btn.icon, 'sm:w-auto sm:px-3')} aria-label="Back to folder">
             <ArrowLeftIcon className="w-3.5 h-3.5" />
-            <span className="max-sm:hidden">back</span>
+            <span className="max-sm:hidden">Back</span>
           </button>
           <div className="min-w-0 flex-1 px-1.5">
             <div className="font-mono text-[13px] font-medium truncate" title={entry.name}>
@@ -25,25 +25,25 @@ const Preview = ({ entry, url, is_admin, position, on_close, on_prev, on_next, o
           </div>
           {position.total > 1 && (
             <div className="flex items-center gap-0.5 max-sm:hidden">
-              <button onClick={on_prev} disabled={!on_prev} className={cx(btn.ghost, btn.icon)} aria-label="previous file" title="previous (←)">
+              <button onClick={on_prev} disabled={!on_prev} className={cx(btn.ghost, btn.icon)} aria-label="Previous file" title="Previous (←)">
                 <ChevronLeftIcon className="w-4 h-4" />
               </button>
               <span className="text-[11px] text-dim font-mono tabular-nums w-12 text-center">
                 {position.index + 1}/{position.total}
               </span>
-              <button onClick={on_next} disabled={!on_next} className={cx(btn.ghost, btn.icon)} aria-label="next file" title="next (→)">
+              <button onClick={on_next} disabled={!on_next} className={cx(btn.ghost, btn.icon)} aria-label="Next file" title="Next (→)">
                 <ChevronRightIcon className="w-4 h-4" />
               </button>
             </div>
           )}
-          <button onClick={on_copy_link} className={cx(btn.outline, btn.icon)} aria-label="copy link" title="copy link">
+          <button onClick={on_copy_link} className={cx(btn.outline, btn.icon)} aria-label="Copy link" title="Copy link">
             <LinkIcon className="w-3.5 h-3.5" />
           </button>
-          <a href={url} download={name} className={cx(btn.primary, btn.icon, 'sm:w-auto sm:px-3')} aria-label="download" title="download">
+          <a href={url} download={name} className={cx(btn.primary, btn.icon, 'sm:w-auto sm:px-3')} aria-label="Download" title="Download">
             <DownloadIcon className="w-3.5 h-3.5" />
-            <span className="max-sm:hidden">download</span>
+            <span className="max-sm:hidden">Download</span>
           </a>
-          <button onClick={event => on_menu(...anchor_of(event))} className={cx(btn.ghost, btn.icon)} aria-label="more actions">
+          <button onClick={event => on_menu(...anchor_of(event))} className={cx(btn.ghost, btn.icon)} aria-label="More actions">
             <MoreIcon className="w-4 h-4" />
           </button>
         </div>
@@ -55,13 +55,13 @@ const Preview = ({ entry, url, is_admin, position, on_close, on_prev, on_next, o
         <div className="sm:hidden sticky bottom-0 border-t border-border bg-bg/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-between px-3 h-12">
             <button onClick={on_prev} disabled={!on_prev} className={cx(btn.ghost, btn.text, 'h-9')}>
-              <ChevronLeftIcon className="w-4 h-4" /> prev
+              <ChevronLeftIcon className="w-4 h-4" /> Prev
             </button>
             <span className="text-[11px] text-dim font-mono tabular-nums">
               {position.index + 1} / {position.total}
             </span>
             <button onClick={on_next} disabled={!on_next} className={cx(btn.ghost, btn.text, 'h-9')}>
-              next <ChevronRightIcon className="w-4 h-4" />
+              Next <ChevronRightIcon className="w-4 h-4" />
             </button>
           </div>
         </div>

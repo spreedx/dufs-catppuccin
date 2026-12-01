@@ -12,14 +12,14 @@ const Fallback = ({ entry, url, reason, on_copy_link, vlc }: FallbackPropsType) 
     <p className="text-muted text-[13px] mt-4">{reason}</p>
     <div className="flex flex-wrap justify-center gap-2 mt-5">
       <a href={url} download={base_name(entry.name)} className={cx(btn.primary, btn.text, 'h-9')}>
-        <DownloadIcon className="w-3.5 h-3.5" /> download
+        <DownloadIcon className="w-3.5 h-3.5" /> Download
       </a>
       <button onClick={on_copy_link} className={cx(btn.outline, btn.text, 'h-9')}>
-        <LinkIcon className="w-3.5 h-3.5" /> copy link
+        <LinkIcon className="w-3.5 h-3.5" /> Copy link
       </button>
       {vlc && (
         <a href={`vlc://${absolute_url(url)}`} className={cx(btn.outline, btn.text, 'h-9')}>
-          <ExternalIcon className="w-3.5 h-3.5" /> open in vlc
+          <ExternalIcon className="w-3.5 h-3.5" /> Open in VLC
         </a>
       )}
     </div>

@@ -11,11 +11,11 @@ const asset_url = (name: string) => `${ASSETS_PREFIX}${name}`;
 
 const load_overrides = async (): Promise<unknown> => {
   const [error, response] = await safe(() => fetch(asset_url(CONFIG_FILE), { cache: 'no-cache', signal: AbortSignal.timeout(TIMEOUT_MS) }))();
-  if (error || !response) throw new NetworkFailed(`couldn't load ${CONFIG_FILE}, using defaults`, { cause: error?.message });
+  if (error || !response) throw new NetworkFailed(`Couldn't load ${CONFIG_FILE}, using defaults`, { cause: error?.message });
   if (response.status === 404) return {};
-  if (!response.ok) throw new RequestFailed(`couldn't load ${CONFIG_FILE}, using defaults`, response.status);
+  if (!response.ok) throw new RequestFailed(`Couldn't load ${CONFIG_FILE}, using defaults`, response.status);
   const [invalid, overrides] = await safe(() => response.json() as Promise<unknown>)();
-  if (invalid) throw new InvalidConfig(`invalid config: ${CONFIG_FILE} is not valid json`);
+  if (invalid) throw new InvalidConfig(`Invalid config: ${CONFIG_FILE} is not valid json`);
   return overrides;
 };
 

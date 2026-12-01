@@ -35,7 +35,7 @@ const send = (url: string, method: 'PUT' | 'PATCH', body: Blob, on_progress: Pro
     };
     xhr.upload.onload = arm;
     xhr.onload = () =>
-      settle(() => (xhr.status < 300 ? resolve() : reject(new RequestFailed(xhr.status === 413 ? 'file too large for the tunnel' : xhr.statusText || `http ${xhr.status}`, xhr.status, { url }))));
+      settle(() => (xhr.status < 300 ? resolve() : reject(new RequestFailed(xhr.status === 413 ? 'File too large for the tunnel' : xhr.statusText || `HTTP ${xhr.status}`, xhr.status, { url }))));
     xhr.onerror = () => settle(() => reject(new NetworkFailed()));
     xhr.onabort = () => settle(() => reject(watchdog.stalled ? new UploadStalled() : new UploadCancelled()));
     signal.addEventListener('abort', () => xhr.abort(), { once: true });

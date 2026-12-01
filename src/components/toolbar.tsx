@@ -20,7 +20,7 @@ const Toolbar = ({ data, route, count, selecting, can_upload, file_input, folder
 
       <div className="flex items-center gap-1.5">
         {!is_root(data.href) && !is_search && data.allow_archive && count > 0 && (
-          <a href={`${here}?zip`} download={`${base_name(data.href)}.zip`} className={cx(btn.outline, btn.icon)} aria-label="download folder as zip" title="download folder as zip">
+          <a href={`${here}?zip`} download={`${base_name(data.href)}.zip`} className={cx(btn.outline, btn.icon)} aria-label="Download folder as zip" title="Download folder as zip">
             <DownloadIcon className="w-3.5 h-3.5" />
           </a>
         )}
@@ -28,7 +28,7 @@ const Toolbar = ({ data, route, count, selecting, can_upload, file_input, folder
           <button
             onClick={on_toggle_selecting}
             className={cx(selecting ? btn.primary : btn.outline, btn.icon, 'sm:hidden')}
-            aria-label={selecting ? 'stop selecting' : 'select items'}
+            aria-label={selecting ? 'Stop selecting' : 'Select items'}
             aria-pressed={selecting}
           >
             <ListCheckIcon className="w-4 h-4" />
@@ -37,9 +37,9 @@ const Toolbar = ({ data, route, count, selecting, can_upload, file_input, folder
         {can_upload && !is_search && (
           <>
             <button onClick={() => file_input.current?.click()} className={cx(btn.outline, btn.text, 'max-sm:hidden')}>
-              <UploadIcon className="w-3.5 h-3.5" /> upload
+              <UploadIcon className="w-3.5 h-3.5" /> Upload
             </button>
-            <button onClick={event => on_new(...anchor_of(event))} className={cx(btn.primary, btn.icon)} aria-label="new / upload" title="new">
+            <button onClick={event => on_new(...anchor_of(event))} className={cx(btn.primary, btn.icon)} aria-label="New / upload" title="New">
               <PlusIcon className="w-4 h-4" />
             </button>
             <input ref={file_input} type="file" multiple hidden onChange={on_change} />

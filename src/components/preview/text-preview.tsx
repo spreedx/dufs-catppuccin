@@ -38,7 +38,7 @@ const TextPreview = ({ entry, url, is_admin, on_saved, on_dirty, guard, on_error
   const save = async () => {
     set_saving(true);
     const [error] = await safe(write_file)(url, draft);
-    if (error) on_error(`save failed: ${error.message}`);
+    if (error) on_error(`Save failed: ${error.message}`);
     else {
       set_state({ text: draft, error: null });
       set_mode('view');
@@ -60,19 +60,19 @@ const TextPreview = ({ entry, url, is_admin, on_saved, on_dirty, guard, on_error
             onClick={() => set_mode(option)}
             className={cx('tap h-7 px-2.5 rounded-md text-xs cursor-pointer transition-colors', mode === option ? 'bg-elevated text-text' : 'text-muted hover:text-text')}
           >
-            {option === 'view' ? (markdown ? 'preview' : 'code') : option}
+            {option === 'view' ? (markdown ? 'Preview' : 'Code') : 'Source'}
           </button>
         ))}
-        {mode === 'edit' && <span className="h-7 px-2.5 rounded-md text-xs bg-elevated text-text flex items-center">editing</span>}
+        {mode === 'edit' && <span className="h-7 px-2.5 rounded-md text-xs bg-elevated text-text flex items-center">Editing</span>}
       </div>
       {is_admin &&
         (mode === 'edit' ? (
           <div className="flex gap-1.5">
             <button onClick={() => guard(() => set_mode('view'))} className={cx(btn.outline, btn.text)}>
-              cancel
+              Cancel
             </button>
             <button onClick={() => void save()} disabled={saving || draft === state.text} className={cx(btn.primary, btn.text)}>
-              <SaveIcon className="w-3.5 h-3.5" /> {saving ? 'saving…' : 'save'}
+              <SaveIcon className="w-3.5 h-3.5" /> {saving ? 'Saving…' : 'Save'}
             </button>
           </div>
         ) : (
@@ -83,7 +83,7 @@ const TextPreview = ({ entry, url, is_admin, on_saved, on_dirty, guard, on_error
             }}
             className={cx(btn.outline, btn.text)}
           >
-            <EditIcon className="w-3.5 h-3.5" /> edit
+            <EditIcon className="w-3.5 h-3.5" /> Edit
           </button>
         ))}
     </div>

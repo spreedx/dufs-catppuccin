@@ -8,7 +8,7 @@ const INVALID_NAME = /[/\\]|^\.\.?$/;
 
 const name_error = (value: string, names: Set<string>, current?: string) => {
   if (INVALID_NAME.test(value)) return 'names cannot contain / or \\';
-  return value !== current && names.has(value) ? 'an item with that name already exists' : null;
+  return value !== current && names.has(value) ? 'An item with that name already exists' : null;
 };
 
 const Modals = ({ modal, names, is_search, on_close, on_login, on_delete, on_rename, on_create, on_discard, on_upload }: ModalsPropsType) => {
@@ -21,20 +21,20 @@ const Modals = ({ modal, names, is_search, on_close, on_login, on_delete, on_ren
     const message =
       first && modal.entries.length === 1 ? (
         <>
-          permanently delete <span className="font-mono text-text">{base_name(first.name)}</span>
-          {is_dir(first) && ' and everything inside it'}? this can't be undone.
+          Permanently delete <span className="font-mono text-text">{base_name(first.name)}</span>
+          {is_dir(first) && ' and everything inside it'}? This can't be undone.
         </>
       ) : (
         <>
-          permanently delete {modal.entries.length} items{modal.entries.some(is_dir) && ', including folders and their contents'}? this can't be undone.
+          Permanently delete {modal.entries.length} items{modal.entries.some(is_dir) && ', including folders and their contents'}? This can't be undone.
         </>
       );
     return (
       <ConfirmDialog
         danger
-        title={modal.entries.length === 1 ? 'delete item' : `delete ${modal.entries.length} items`}
+        title={modal.entries.length === 1 ? 'Delete item' : `Delete ${modal.entries.length} items`}
         message={message}
-        confirm_label="delete"
+        confirm_label="Delete"
         on_confirm={() => on_delete(modal.entries)}
         on_cancel={on_close}
       />
@@ -45,10 +45,10 @@ const Modals = ({ modal, names, is_search, on_close, on_login, on_delete, on_ren
     const current = base_name(modal.entry.name);
     return (
       <PromptDialog
-        title="rename"
-        label="new name"
+        title="Rename"
+        label="New name"
         initial={current}
-        submit_label="rename"
+        submit_label="Rename"
         validate={value => name_error(value, is_search ? new Set() : names, current)}
         on_submit={value => on_rename(modal.entry, value)}
         on_cancel={on_close}
@@ -60,9 +60,9 @@ const Modals = ({ modal, names, is_search, on_close, on_login, on_delete, on_ren
     const folder = modal.type === 'folder';
     return (
       <PromptDialog
-        title={folder ? 'new folder' : 'new text file'}
-        label={folder ? 'folder name' : 'file name, e.g. notes.txt'}
-        submit_label="create"
+        title={folder ? 'New folder' : 'New text file'}
+        label={folder ? 'Folder name' : 'File name, e.g. notes.txt'}
+        submit_label="Create"
         validate={value => name_error(value, names)}
         on_submit={value => on_create(modal.type, value)}
         on_cancel={on_close}
@@ -74,9 +74,9 @@ const Modals = ({ modal, names, is_search, on_close, on_login, on_delete, on_ren
     return (
       <ConfirmDialog
         danger
-        title="discard changes?"
-        message="your edits haven't been saved. leaving now will lose them."
-        confirm_label="discard"
+        title="Discard changes?"
+        message="Your edits haven't been saved. Leaving now will lose them."
+        confirm_label="Discard"
         on_confirm={() => on_discard(modal.action)}
         on_cancel={on_close}
       />
@@ -107,12 +107,12 @@ const Modals = ({ modal, names, is_search, on_close, on_login, on_delete, on_ren
   };
   return (
     <ConfirmDialog
-      title="replace existing items?"
+      title="Replace existing items?"
       message={message}
-      confirm_label="replace"
+      confirm_label="Replace"
       extra={
         <button className={cx(btn.outline, btn.text)} onClick={skip}>
-          skip
+          Skip
         </button>
       }
       on_confirm={() => on_upload(jobs, empty_dirs)}

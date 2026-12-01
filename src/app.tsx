@@ -39,7 +39,6 @@ import {
   FolderIcon,
   FolderPlusIcon,
   FolderUpIcon,
-  Footer,
   HashIcon,
   Header,
   HomeIcon,
@@ -143,16 +142,16 @@ const App = ({ issue }: AppPropsType) => {
   const copy_link = useCallback(
     async (entry: PathEntryType) => {
       const [error] = await safe(copy_text)(absolute_url(entry_url(data.href, entry)));
-      if (error) notify("couldn't copy link", 'error');
-      else notify('link copied', 'success');
+      if (error) notify("Couldn't copy link", 'error');
+      else notify('Link copied', 'success');
     },
     [data.href, notify],
   );
 
   const copy_hash = async (entry: PathEntryType) => {
     const [error] = await safe(async () => copy_text(await fetch_hash(entry_url(data.href, entry))))();
-    if (error) notify('hashing failed', 'error');
-    else notify('sha-256 copied', 'success');
+    if (error) notify('Hashing failed', 'error');
+    else notify('SHA-256 copied', 'success');
   };
 
   const download = (entries: PathEntryType[]) => {
@@ -166,7 +165,7 @@ const App = ({ issue }: AppPropsType) => {
         link.remove();
       }, index * DOWNLOAD_GAP_MS);
     });
-    if (entries.length > 1) notify(`downloading ${entries.length} items — allow multiple downloads if asked`);
+    if (entries.length > 1) notify(`Downloading ${entries.length} items — allow multiple downloads if asked`);
   };
 
   const transfer = useCallback(
@@ -190,7 +189,7 @@ const App = ({ issue }: AppPropsType) => {
     (transfer: DataTransfer) => {
       jobs_from_drop(transfer)
         .then(({ jobs, empty_dirs }) => start_upload(jobs, empty_dirs))
-        .catch((error: Error) => notify(`couldn't read dropped files: ${error.message}`, 'error'));
+        .catch((error: Error) => notify(`Couldn't read dropped files: ${error.message}`, 'error'));
     },
     [start_upload, notify],
   );
@@ -208,7 +207,7 @@ const App = ({ issue }: AppPropsType) => {
     const deleted = entries.length - failed;
     const [first] = entries;
     if (failed) notify(`${failed} of ${entries.length} couldn't be deleted`, 'error');
-    else notify(deleted === 1 && first ? `deleted ${base_name(first.name)}` : `deleted ${deleted} items`, 'success');
+    else notify(deleted === 1 && first ? `Deleted ${base_name(first.name)}` : `Deleted ${deleted} items`, 'success');
     clear_selection();
     if (preview_entry && entries.some(entry => entry.name === preview_entry.name)) close_preview();
     void refresh();
@@ -219,8 +218,8 @@ const App = ({ issue }: AppPropsType) => {
     const parent = dir_name(entry.name);
     const target = { ...entry, name: parent ? `${parent}/${name}` : name };
     const [error] = await safe(move_entry)(entry_url(data.href, entry), absolute_url(entry_url(data.href, target)));
-    if (error) return notify(`rename failed: ${error.message}`, 'error');
-    notify(`renamed to ${name}`, 'success');
+    if (error) return notify(`Rename failed: ${error.message}`, 'error');
+    notify(`Renamed to ${name}`, 'success');
     if (preview_entry?.name === entry.name) navigate(route_url(route.path, { q: route.q, view: target.name }), { replace: true, preview: true });
     void refresh();
   };
@@ -229,8 +228,8 @@ const App = ({ issue }: AppPropsType) => {
     set_modal(null);
     const url = file_url(data.href, name);
     const [error] = await safe(() => (type === 'folder' ? create_folder(`${url}/`) : write_file(url, '')))();
-    if (error) return notify(`create failed: ${error.message}`, 'error');
-    notify(`created ${name}`, 'success');
+    if (error) return notify(`Create failed: ${error.message}`, 'error');
+    notify(`Created ${name}`, 'success');
     await refresh();
     if (type === 'file') navigate(route_url(route.path, { q: route.q, view: name }), { preview: true });
   };
@@ -238,7 +237,7 @@ const App = ({ issue }: AppPropsType) => {
   const upload_jobs = (jobs: UploadJobType[], empty_dirs: string[]) => {
     set_modal(null);
     if (jobs.length || empty_dirs.length) transfer(jobs, empty_dirs);
-    else notify('nothing new to upload');
+    else notify('Nothing new to upload');
   };
 
   const confirm_discard = (action: () => void) => {
@@ -253,27 +252,27 @@ const App = ({ issue }: AppPropsType) => {
     set_credentials(credentials);
     replace_index(fresh);
     set_modal(null);
-    notify(`signed in as ${fresh.user}`, 'success');
+    notify(`Signed in as ${fresh.user}`, 'success');
   };
 
   const sign_out = () => {
     clear_credentials();
     clear_selection();
     void refresh();
-    notify('signed out');
+    notify('Signed out');
   };
 
   const entry_menu = (entry: PathEntryType, x: number, y: number) => {
     const dir = is_dir(entry);
     const items: MenuItemType[] = [
-      { label: dir ? 'open folder' : 'open', icon: dir ? <FolderIcon className={ICON} /> : <DocIcon className={ICON} />, on_select: () => open_entry(entry) },
-      { label: 'copy link', icon: <LinkIcon className={ICON} />, on_select: () => void copy_link(entry) },
-      ...(!dir || data.allow_archive ? [{ label: dir ? 'download as zip' : 'download', icon: <DownloadIcon className={ICON} />, on_select: () => download([entry]) }] : []),
-      ...(!dir ? [{ label: 'copy sha-256', icon: <HashIcon className={ICON} />, on_select: () => void copy_hash(entry) }] : []),
-      ...(!preview_entry ? [{ label: selected.has(entry.name) ? 'deselect' : 'select', icon: <ListCheckIcon className={ICON} />, on_select: () => toggle(entry.name, false) }] : []),
+      { label: dir ? 'Open folder' : 'Open', icon: dir ? <FolderIcon className={ICON} /> : <DocIcon className={ICON} />, on_select: () => open_entry(entry) },
+      { label: 'Copy link', icon: <LinkIcon className={ICON} />, on_select: () => void copy_link(entry) },
+      ...(!dir || data.allow_archive ? [{ label: dir ? 'Download as zip' : 'Download', icon: <DownloadIcon className={ICON} />, on_select: () => download([entry]) }] : []),
+      ...(!dir ? [{ label: 'Copy SHA-256', icon: <HashIcon className={ICON} />, on_select: () => void copy_hash(entry) }] : []),
+      ...(!preview_entry ? [{ label: selected.has(entry.name) ? 'Deselect' : 'Select', icon: <ListCheckIcon className={ICON} />, on_select: () => toggle(entry.name, false) }] : []),
       ...(is_admin ? [{ kind: 'sep' as const }] : []),
-      ...(can_upload ? [{ label: 'rename', icon: <EditIcon className={ICON} />, on_select: () => set_modal({ kind: 'rename', entry }) }] : []),
-      ...(can_delete ? [{ label: 'delete', icon: <TrashIcon className={ICON} />, danger: true, on_select: () => set_modal({ kind: 'delete', entries: [entry] }) }] : []),
+      ...(can_upload ? [{ label: 'Rename', icon: <EditIcon className={ICON} />, on_select: () => set_modal({ kind: 'rename', entry }) }] : []),
+      ...(can_delete ? [{ label: 'Delete', icon: <TrashIcon className={ICON} />, danger: true, on_select: () => set_modal({ kind: 'delete', entries: [entry] }) }] : []),
     ];
     set_menu({ title: base_name(entry.name), subtitle: dir ? plural(entry.size, 'item') : format_bytes(entry.size), items, x, y });
   };
@@ -283,16 +282,16 @@ const App = ({ issue }: AppPropsType) => {
       x,
       y,
       items: [
-        { label: 'upload files', icon: <UploadIcon className={ICON} />, on_select: () => file_input.current?.click() },
-        { label: 'upload folder', icon: <FolderUpIcon className={ICON} />, on_select: () => folder_input.current?.click() },
+        { label: 'Upload files', icon: <UploadIcon className={ICON} />, on_select: () => file_input.current?.click() },
+        { label: 'Upload folder', icon: <FolderUpIcon className={ICON} />, on_select: () => folder_input.current?.click() },
         { kind: 'sep' },
-        { label: 'new folder', icon: <FolderPlusIcon className={ICON} />, on_select: () => set_modal({ kind: 'new', type: 'folder' }) },
-        { label: 'new text file', icon: <FilePlusIcon className={ICON} />, on_select: () => set_modal({ kind: 'new', type: 'file' }) },
+        { label: 'New folder', icon: <FolderPlusIcon className={ICON} />, on_select: () => set_modal({ kind: 'new', type: 'folder' }) },
+        { label: 'New text file', icon: <FilePlusIcon className={ICON} />, on_select: () => set_modal({ kind: 'new', type: 'file' }) },
       ],
     });
 
   const account_menu = (x: number, y: number) =>
-    set_menu({ x, y, title: data.user ?? '', subtitle: 'signed in · can upload & delete', items: [{ label: 'sign out', icon: <LogOutIcon className={ICON} />, on_select: sign_out }] });
+    set_menu({ x, y, title: data.user ?? '', subtitle: 'Signed in · can upload & delete', items: [{ label: 'Sign out', icon: <LogOutIcon className={ICON} />, on_select: sign_out }] });
 
   const swatch = (background: string, ring: string) => <span className="w-4 h-4 rounded-full border-2" style={{ background, borderColor: ring }} />;
 
@@ -325,16 +324,16 @@ const App = ({ issue }: AppPropsType) => {
   const preview_index = preview_entry ? files.findIndex(file => file.name === preview_entry.name) : -1;
 
   const listing = !data.dir_exists ? (
-    <Empty title="folder not found" hint="it may have been moved or deleted">
+    <Empty title="Folder not found" hint="It may have been moved or deleted">
       <button onClick={() => navigate(home_url())} className={cx(btn.outline, btn.text, 'mt-4')}>
-        <HomeIcon className="w-3.5 h-3.5" /> go home
+        <HomeIcon className="w-3.5 h-3.5" /> Go home
       </button>
     </Empty>
   ) : !paths.length ? (
     is_search ? (
-      <Empty title={`nothing matches “${route.q}”`} hint={at_root ? 'try a shorter or different term' : `searched inside ${base_name(data.href)} only`} />
+      <Empty title={`Nothing matches “${route.q}”`} hint={at_root ? 'Try a shorter or different term' : `Searched inside ${base_name(data.href)} only`} />
     ) : (
-      <Empty title="this folder is empty" hint={can_upload ? 'drop files anywhere to upload' : undefined} />
+      <Empty title="This folder is empty" hint={can_upload ? 'Drop files anywhere to upload' : undefined} />
     )
   ) : (
     <FileList
@@ -408,7 +407,6 @@ const App = ({ issue }: AppPropsType) => {
             on_files={list => start_upload(jobs_from_input(list))}
           />
           <div className={cx('wrap flex-1 flex flex-col', paths.length > 0 && 'pb-28')}>{listing}</div>
-          <Footer />
         </main>
       )}
 

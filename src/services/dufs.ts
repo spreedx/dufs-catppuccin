@@ -2,7 +2,7 @@ import { RequestFailed } from '../errors';
 import { auth_fetch, get_credentials } from './auth';
 import type { IndexDataType } from '../types';
 
-const status_text = (response: Response) => response.statusText || `http ${response.status}`;
+const status_text = (response: Response) => response.statusText || `HTTP ${response.status}`;
 
 const decode_index = (encoded: string): IndexDataType => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded), character => character.charCodeAt(0))));
 
@@ -13,13 +13,13 @@ const fetch_index = async (path: string, q: string, credentials = get_credential
   if (q) params.set('q', q);
   params.set('json', '');
   const response = await auth_fetch(`${path}?${params}`, { cache: 'no-store' }, credentials);
-  if (!response.ok) throw new RequestFailed(response.status === 401 ? 'invalid credentials' : status_text(response), response.status, { path });
+  if (!response.ok) throw new RequestFailed(response.status === 401 ? 'Invalid credentials' : status_text(response), response.status, { path });
   return response.json();
 };
 
 const request = async (url: string, init: RequestInit) => {
   const response = await auth_fetch(url, init);
-  if (!response.ok) throw new RequestFailed(response.status === 403 ? 'forbidden' : status_text(response), response.status, { url });
+  if (!response.ok) throw new RequestFailed(response.status === 403 ? 'Forbidden' : status_text(response), response.status, { url });
 };
 
 const fetch_text = async (url: string, signal: AbortSignal) => {
@@ -30,7 +30,7 @@ const fetch_text = async (url: string, signal: AbortSignal) => {
 
 const fetch_hash = async (url: string) => {
   const response = await fetch(`${url}?hash`);
-  if (!response.ok) throw new RequestFailed('hashing failed', response.status, { url });
+  if (!response.ok) throw new RequestFailed('Hashing failed', response.status, { url });
   return (await response.text()).trim();
 };
 

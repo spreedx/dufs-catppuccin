@@ -42,12 +42,12 @@ const PreviewBody = ({ entry, url, is_admin, on_copy_link, ...edit }: PreviewBod
   }
   if (is_pdf(name)) return <iframe src={url} title={base_name(name)} className="w-full h-[calc(100dvh-12rem)] rounded-lg border border-border bg-white" />;
   if (is_text(name)) {
-    if (entry.size > MAX_TEXT) return <Fallback entry={entry} url={url} reason="too large to preview" on_copy_link={on_copy_link} />;
+    if (entry.size > MAX_TEXT) return <Fallback entry={entry} url={url} reason="Too large to preview" on_copy_link={on_copy_link} />;
     return <TextPreview entry={entry} url={url} is_admin={is_admin} {...edit} />;
   }
 
   const video = file_type(entry) === 'video';
-  const reason = video ? `this browser can't play .${ext_of(name)} files — download it or stream it in vlc` : 'no preview for this file type';
+  const reason = video ? `This browser can't play .${ext_of(name)} files — download it or stream it in VLC` : 'No preview for this file type';
   return <Fallback entry={entry} url={url} reason={reason} on_copy_link={on_copy_link} vlc={video} />;
 };
 
