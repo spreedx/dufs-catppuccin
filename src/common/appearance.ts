@@ -48,7 +48,8 @@ const theme_choice = (): ThemeChoiceType => {
   // 'light' and 'dark' were stored by the original light/dark toggle
   if (chosen === 'light') return SYSTEM_LIGHT;
   if (chosen === 'dark') return SYSTEM_DARK;
-  return default_mode === 'system' ? 'system' : default_mode === 'light' ? SYSTEM_LIGHT : SYSTEM_DARK;
+  if (is_flavour(default_mode) || default_mode === 'system') return default_mode;
+  return default_mode === 'light' ? SYSTEM_LIGHT : SYSTEM_DARK;
 };
 
 const resolve_choice = (choice: ThemeChoiceType): FlavourType => (choice !== 'system' ? choice : matchMedia(PREFERS_LIGHT).matches ? SYSTEM_LIGHT : SYSTEM_DARK);

@@ -39,6 +39,7 @@ import {
   FolderIcon,
   FolderPlusIcon,
   FolderUpIcon,
+  Footer,
   HashIcon,
   Header,
   HomeIcon,
@@ -412,6 +413,7 @@ const App = ({ issue }: AppPropsType) => {
             on_files={list => start_upload(jobs_from_input(list))}
           />
           <div className={cx('wrap flex-1 flex flex-col', paths.length > 0 && 'pb-28')}>{listing}</div>
+          <Footer />
         </main>
       )}
 

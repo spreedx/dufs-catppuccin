@@ -1,3 +1,5 @@
+import type { FlavourType } from './ui';
+
 type PaletteType = {
   bg: string;
   surface: string;
@@ -18,7 +20,7 @@ type FontsType = { sans: string; mono: string; google: boolean };
 
 type UploadConfigType = { chunk_size: number };
 
-type ThemeModeType = 'dark' | 'light' | 'system';
+type ThemeModeType = 'dark' | 'light' | 'system' | FlavourType;
 
 type LogoType = { tones: string[]; file: string | null };
 

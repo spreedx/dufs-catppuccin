@@ -5,7 +5,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 
 const MINIMUM_CHUNK = 1024 * 1024;
 
-const THEME_MODES = new Set<unknown>(['dark', 'light', 'system']);
+const THEME_MODES = new Set<unknown>(['system', 'dark', 'light', 'latte', 'frappe', 'macchiato', 'mocha']);
 
 const AUTO_LOGO = 'auto';
 
@@ -14,7 +14,7 @@ const FOOTER: FooterType = { text: 'made with ♥ by', label: '@mcking-07', href
 const DEFAULTS: ConfigType = {
   title: 'Shared',
   theme: 'system',
-  footer: FOOTER,
+  footer: false,
   fonts: { sans: '"DM Sans", sans-serif', mono: '"JetBrains Mono", monospace', google: true },
   colors: {
     dark: {
@@ -81,6 +81,7 @@ const resolve = (input: unknown): ResolvedConfigType => {
   };
 
   const footer = (value: unknown): FooterType | false => {
+    if (value === undefined) return DEFAULTS.footer;
     if (value === false) return false;
     const entries = section(value, FOOTER, 'footer');
     return {
@@ -107,7 +108,7 @@ const resolve = (input: unknown): ResolvedConfigType => {
 
   const config: ConfigType = {
     title: pick(root.title, DEFAULTS.title, is_text, 'title', 'must be a non-empty string'),
-    theme: pick(root.theme, DEFAULTS.theme, is_mode, 'theme', 'must be "dark", "light" or "system"'),
+    theme: pick(root.theme, DEFAULTS.theme, is_mode, 'theme', 'must be "system", "dark", "light", "latte", "frappe", "macchiato" or "mocha"'),
     footer: footer(root.footer),
     fonts: {
       sans: pick(fonts.sans, DEFAULTS.fonts.sans, is_text, 'fonts.sans', 'must be a non-empty string'),
@@ -122,7 +123,7 @@ const resolve = (input: unknown): ResolvedConfigType => {
   return { config, issues };
 };
 
-const defaults_file = (): OverridesType => ({ ...DEFAULTS, logo: AUTO_LOGO });
+const defaults_file = (): OverridesType => ({ title: DEFAULTS.title, theme: DEFAULTS.theme, footer: DEFAULTS.footer, fonts: DEFAULTS.fonts, logo: AUTO_LOGO, upload: DEFAULTS.upload });
 
 const config: ConfigType = structuredClone(DEFAULTS);
 
