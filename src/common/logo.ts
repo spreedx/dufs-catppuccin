@@ -44,4 +44,10 @@ const face = (base = '', lower = '', middle = '', top = '') =>
 const logo_svg = ([darkest, darker, dark, accent, light, lightest]: string[]) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><clipPath id="strata-s"><path d="${SHIELD}"/></clipPath><clipPath id="strata-r"><rect x="256" width="256" height="512"/></clipPath></defs><g clip-path="url(#strata-s)">${face(darker, dark, accent, lightest)}<g clip-path="url(#strata-r)">${face(darkest, darker, dark, light)}</g></g></svg>`;
 
-export { logo_svg, logo_tones };
+const ICON_COLOUR = '#c4b5fd';
+const ICON_PATHS = ['M12 13v8', 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242', 'm8 17 4-4 4 4'];
+
+const icon_svg = (colour = ICON_COLOUR) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate(38.4 38.4) scale(18.133)" fill="none" stroke="${colour}" stroke-width="2.625" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS.map(d => `<path d="${d}"/>`).join('')}</g></svg>`;
+
+export { icon_svg, logo_svg, logo_tones };

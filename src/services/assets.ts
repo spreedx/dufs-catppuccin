@@ -1,5 +1,5 @@
 import { safe } from 'safe-wrapper';
-import { logo_svg } from '../common';
+import { icon_svg } from '../common';
 import { InvalidConfig, NetworkFailed, RequestFailed } from '../errors';
 import type { LogoType } from '../types';
 
@@ -19,6 +19,6 @@ const load_overrides = async (): Promise<unknown> => {
   return overrides;
 };
 
-const logo_src = ({ tones, file }: LogoType) => (file ? asset_url(file) : `data:image/svg+xml,${encodeURIComponent(logo_svg(tones))}`);
+const logo_src = ({ file }: LogoType) => (file ? asset_url(file) : `data:image/svg+xml,${encodeURIComponent(icon_svg())}`);
 
 export { load_overrides, logo_src };

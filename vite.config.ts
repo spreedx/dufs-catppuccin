@@ -1,10 +1,12 @@
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { readFileSync } from 'node:fs';
 import { type Plugin, defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-import { appearance_css, logo_svg } from './src/common';
+import { appearance_css, icon_svg } from './src/common';
 import { DEFAULTS, defaults_file } from './src/config';
 
+const FAVICON_ICO = 'assets/favicon/favicon.ico';
 const PLACEHOLDERS = ['__INDEX_DATA__', '__ASSETS_PREFIX__'];
 
 const escape_html = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -15,7 +17,8 @@ const defaults = (): Plugin => ({
     html: source.replace('__DEFAULT_THEME__', DEFAULTS.theme),
     tags: [
       { tag: 'style', children: appearance_css(DEFAULTS), injectTo: 'head-prepend' },
-      { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: `data:image/svg+xml,${encodeURIComponent(logo_svg(DEFAULTS.logo.tones))}` } },
+      { tag: 'link', attrs: { rel: 'icon', sizes: '32x32', href: `data:image/x-icon;base64,${readFileSync(FAVICON_ICO).toString('base64')}` } },
+      { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: `data:image/svg+xml,${encodeURIComponent(icon_svg())}` } },
       { tag: 'title', children: escape_html(DEFAULTS.title) },
     ],
   }),

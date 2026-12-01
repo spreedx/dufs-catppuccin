@@ -76,7 +76,7 @@ const apply_appearance = (config: ConfigType, icon: string) => {
   safe(() => localStorage.setItem(APPEARANCE_KEY, css))();
   apply_theme(config.theme);
 
-  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
   if (favicon) favicon.href = icon;
 
   if (!config.fonts.google) return;
