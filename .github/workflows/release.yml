@@ -43,12 +43,12 @@ jobs:
       - name: package
         if: ${{ steps.version_check.outputs.release == 'true' }}
         run: |
-          mkdir -p release/strata
-          cp dist/index.html dist/config.json release/strata/
-          (cd release && zip -qr dufs-strata.zip strata)
+          mkdir -p release/dufs-catppuccin
+          cp dist/index.html dist/config.json release/dufs-catppuccin/
+          (cd release && zip -qr dufs-catppuccin.zip dufs-catppuccin)
 
       - name: release
         if: ${{ steps.version_check.outputs.release == 'true' }}
-        run: gh release create "${{ steps.version_check.outputs.version }}" release/dufs-strata.zip --target "$GITHUB_SHA" --generate-notes
+        run: gh release create "${{ steps.version_check.outputs.version }}" release/dufs-catppuccin.zip --target "$GITHUB_SHA" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

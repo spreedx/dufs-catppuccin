@@ -1,22 +1,26 @@
 {
-  "name": "dufs-strata",
-  "version": "1.0.0",
+  "name": "dufs-catppuccin",
+  "version": "1.1.0",
   "private": true,
-  "description": "a minimal, elegant, and configurable theme for dufs.",
+  "description": "A Catppuccin theme for dufs, forked from dufs-strata.",
   "type": "module",
-  "author": "mcking-07",
+  "author": "Christopher Ledieu",
+  "contributors": [
+    "Mohammed Muzammil Anwar (dufs-strata)"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mcking-07/dufs-strata.git"
+    "url": "git+https://github.com/spreedx/dufs-catppuccin.git"
   },
   "bugs": {
-    "url": "https://github.com/mcking-07/dufs-strata/issues"
+    "url": "https://github.com/spreedx/dufs-catppuccin/issues"
   },
-  "homepage": "https://github.com/mcking-07/dufs-strata#readme",
+  "homepage": "https://github.com/spreedx/dufs-catppuccin#readme",
   "keywords": [
     "dufs",
     "theme",
+    "catppuccin",
     "file-server",
     "react",
     "tailwind"
