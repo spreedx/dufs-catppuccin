@@ -50,7 +50,7 @@ const PromptDialog = ({ title, label, initial = '', submit_label, validate, on_s
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          className={cx('w-full h-10 px-3 bg-bg border rounded-lg font-mono text-[13px] outline-none transition-colors', error ? 'border-red' : 'border-border focus:border-accent')}
+          className={cx('w-full h-10 px-3 bg-bg border rounded-lg font-mono text-[0.92857143rem] outline-none transition-colors', error ? 'border-red' : 'border-border focus:border-accent')}
         />
       </label>
       {error && <p className="text-red text-xs mt-2">{error}</p>}

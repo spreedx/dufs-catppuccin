@@ -5,7 +5,7 @@ import { RequestFailed } from '../../errors';
 import { Dialog } from './dialog';
 import type { LoginDialogPropsType } from '../../types';
 
-const INPUT = 'w-full h-10 px-3 bg-bg border border-border rounded-lg font-mono text-[13px] outline-none focus:border-accent transition-colors';
+const INPUT = 'w-full h-10 px-3 bg-bg border border-border rounded-lg font-mono text-[0.92857143rem] outline-none focus:border-accent transition-colors';
 
 const LoginDialog = ({ on_close, on_login }: LoginDialogPropsType) => {
   const [user, set_user] = useState('');
@@ -39,7 +39,7 @@ const LoginDialog = ({ on_close, on_login }: LoginDialogPropsType) => {
         </>
       }
     >
-      <p className="text-muted text-[13px] -mt-1 mb-4">Sign in to upload, rename and delete files.</p>
+      <p className="text-muted text-[0.92857143rem] -mt-1 mb-4">Sign in to upload, rename and delete files.</p>
       <form id="login" onSubmit={event => void submit(event)} className="flex flex-col gap-2.5">
         <input
           autoFocus

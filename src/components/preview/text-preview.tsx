@@ -107,7 +107,7 @@ const TextPreview = ({ entry, url, is_admin, on_saved, on_dirty, guard, on_error
             }
           }}
           spellCheck={false}
-          className="w-full h-[calc(100dvh-16rem)] min-h-64 p-5 rounded-xl bg-surface border border-border font-mono text-[12.5px] leading-relaxed resize-none outline-none focus:border-accent"
+          className="w-full h-[calc(100dvh-16rem)] min-h-64 p-5 rounded-xl bg-surface border border-border font-mono text-[0.89285714rem] leading-relaxed resize-none outline-none focus:border-accent"
         />
       </>
     );
@@ -126,7 +126,7 @@ const TextPreview = ({ entry, url, is_admin, on_saved, on_dirty, guard, on_error
   return (
     <>
       {tabs}
-      <pre className="rounded-xl border border-border bg-surface overflow-auto text-[12.5px] leading-relaxed p-5 max-sm:p-4">
+      <pre className="rounded-xl border border-border bg-surface overflow-auto text-[0.89285714rem] leading-relaxed p-5 max-sm:p-4">
         <code className="hljs font-mono !bg-transparent !p-0" dangerouslySetInnerHTML={{ __html: highlight(markdown ? 'x.md' : entry.name, state.text) }} />
       </pre>
     </>

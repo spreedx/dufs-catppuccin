@@ -77,13 +77,13 @@ const FileRow = ({ entry, href, is_selected, selecting, can_archive, on_toggle, 
         draggable={false}
         className="flex items-center gap-3 min-w-0 after:absolute after:inset-0 after:content-[''] outline-none focus-visible:after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-accent"
       >
-        <FileTypeIcon type={file_type(entry)} className={cx('w-[18px] h-[18px] shrink-0', dir ? 'text-accent/80' : 'text-dim')} />
+        <FileTypeIcon type={file_type(entry)} className={cx('w-[1.28571429rem] h-[1.28571429rem] shrink-0', dir ? 'text-accent/80' : 'text-dim')} />
         <span className="min-w-0 flex flex-col">
-          <span className={cx('font-mono text-[13px] truncate', dir && 'font-medium')} title={entry.name}>
+          <span className={cx('font-mono text-[0.92857143rem] truncate', dir && 'font-medium')} title={entry.name}>
             {name}
           </span>
-          {folder && <span className="font-mono text-[11px] text-dim truncate">{folder}/</span>}
-          <span className="sm:hidden font-mono text-[11px] text-dim truncate">{format_date(entry.mtime)}</span>
+          {folder && <span className="font-mono text-[0.78571429rem] text-dim truncate">{folder}/</span>}
+          <span className="sm:hidden font-mono text-[0.78571429rem] text-dim truncate">{format_date(entry.mtime)}</span>
         </span>
       </a>
 

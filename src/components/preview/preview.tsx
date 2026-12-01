@@ -17,18 +17,18 @@ const Preview = ({ entry, url, is_admin, position, on_close, on_prev, on_next, o
             <span className="max-sm:hidden">Back</span>
           </button>
           <div className="min-w-0 flex-1 px-1.5">
-            <div className="font-mono text-[13px] font-medium truncate" title={entry.name}>
+            <div className="font-mono text-[0.92857143rem] font-medium truncate" title={entry.name}>
               {folder && <span className="text-dim">{folder}/</span>}
               {name}
             </div>
-            {meta && <div className="text-[11px] text-dim font-mono truncate">{meta}</div>}
+            {meta && <div className="text-[0.78571429rem] text-dim font-mono truncate">{meta}</div>}
           </div>
           {position.total > 1 && (
             <div className="flex items-center gap-0.5 max-sm:hidden">
               <button onClick={on_prev} disabled={!on_prev} className={cx(btn.ghost, btn.icon)} aria-label="Previous file" title="Previous (←)">
                 <ChevronLeftIcon className="w-4 h-4" />
               </button>
-              <span className="text-[11px] text-dim font-mono tabular-nums w-12 text-center">
+              <span className="text-[0.78571429rem] text-dim font-mono tabular-nums w-12 text-center">
                 {position.index + 1}/{position.total}
               </span>
               <button onClick={on_next} disabled={!on_next} className={cx(btn.ghost, btn.icon)} aria-label="Next file" title="Next (→)">
@@ -57,7 +57,7 @@ const Preview = ({ entry, url, is_admin, position, on_close, on_prev, on_next, o
             <button onClick={on_prev} disabled={!on_prev} className={cx(btn.ghost, btn.text, 'h-9')}>
               <ChevronLeftIcon className="w-4 h-4" /> Prev
             </button>
-            <span className="text-[11px] text-dim font-mono tabular-nums">
+            <span className="text-[0.78571429rem] text-dim font-mono tabular-nums">
               {position.index + 1} / {position.total}
             </span>
             <button onClick={on_next} disabled={!on_next} className={cx(btn.ghost, btn.text, 'h-9')}>

@@ -10,7 +10,7 @@ const SelectionBar = ({ count, size, all, on_clear, on_toggle_all, on_download, 
       </button>
       <div className="flex-1 min-w-0">
         <div className="text-xs font-medium">{count} selected</div>
-        {size > 0 && <div className="text-[11px] text-dim font-mono">{format_bytes(size)}</div>}
+        {size > 0 && <div className="text-[0.78571429rem] text-dim font-mono">{format_bytes(size)}</div>}
       </div>
       <button onClick={on_toggle_all} className={cx(btn.ghost, btn.icon)} aria-label={all ? 'Deselect all' : 'Select all'} title="Select all">
         <CheckboxIcon className="w-4 h-4" checked={all} partial={!all} />

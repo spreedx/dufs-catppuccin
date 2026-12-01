@@ -9,7 +9,7 @@ const Fallback = ({ entry, url, reason, on_copy_link, vlc }: FallbackPropsType) 
     </div>
     <div className="font-mono text-sm font-medium break-all">{base_name(entry.name)}</div>
     <div className="text-xs text-dim font-mono mt-1">{format_meta(entry)}</div>
-    <p className="text-muted text-[13px] mt-4">{reason}</p>
+    <p className="text-muted text-[0.92857143rem] mt-4">{reason}</p>
     <div className="flex flex-wrap justify-center gap-2 mt-5">
       <a href={url} download={base_name(entry.name)} className={cx(btn.primary, btn.text, 'h-9')}>
         <DownloadIcon className="w-3.5 h-3.5" /> Download

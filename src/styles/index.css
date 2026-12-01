@@ -60,6 +60,7 @@ html {
 
 @media (min-width: 40rem) {
   html {
+    font-size: 17.5px;
     scroll-padding-top: 7.5rem;
   }
 }
@@ -200,7 +201,7 @@ body {
   background: none;
   padding: 1rem;
   display: block;
-  font-size: 12px;
+  font-size: 0.85714286rem;
   line-height: 1.6;
 }
 .md-body blockquote {

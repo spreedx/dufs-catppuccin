@@ -17,7 +17,7 @@ const PreviewBody = ({ entry, url, is_admin, on_copy_link, ...edit }: PreviewBod
         <img
           src={url}
           alt={base_name(name)}
-          className="max-w-full max-h-[calc(100dvh-13rem)] rounded-lg object-contain bg-[repeating-conic-gradient(var(--color-elevated)_0_25%,transparent_0_50%)] bg-[length:16px_16px]"
+          className="max-w-full max-h-[calc(100dvh-13rem)] rounded-lg object-contain bg-[repeating-conic-gradient(var(--color-elevated)_0_25%,transparent_0_50%)] bg-[length:1.14285714rem_1.14285714rem]"
         />
       </div>
     );

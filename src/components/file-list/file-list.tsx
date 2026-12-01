@@ -12,7 +12,7 @@ const FileList = (props: FileListPropsType) => {
 
   return (
     <div role="table" aria-label="Files">
-      <div role="row" className={cx(grid(selecting), 'h-9 px-3 text-[10.5px] font-medium text-dim select-none sm:sticky sm:top-28 sm:z-[5] sm:bg-bg')}>
+      <div role="row" className={cx(grid(selecting), 'h-9 px-3 text-[0.75rem] font-medium text-dim select-none sm:sticky sm:top-28 sm:z-[5] sm:bg-bg')}>
         <button
           onClick={on_toggle_all}
           className={cx('flex cursor-pointer text-dim hover:text-muted', !selecting && 'max-sm:hidden', (all || some) && 'text-accent hover:text-accent')}
@@ -38,8 +38,8 @@ const FileList = (props: FileListPropsType) => {
         >
           <span className={cx(!selecting && 'max-sm:hidden')} />
           <span className="flex items-center gap-3 min-w-0">
-            <FolderIcon className="w-[18px] h-[18px] text-dim shrink-0" />
-            <span className="font-mono text-[13px]">..</span>
+            <FolderIcon className="w-[1.28571429rem] h-[1.28571429rem] text-dim shrink-0" />
+            <span className="font-mono text-[0.92857143rem]">..</span>
           </span>
         </a>
       )}

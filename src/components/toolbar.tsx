@@ -16,7 +16,7 @@ const Toolbar = ({ data, route, count, selecting, can_upload, file_input, folder
     <div className="wrap flex items-center gap-2 min-h-14 py-2 max-sm:flex-wrap sm:sticky sm:top-14 sm:z-10 sm:bg-bg">
       <Breadcrumbs href={data.href} query={route.q} on_navigate={on_navigate} />
 
-      <span className="text-[11px] text-dim font-mono tabular-nums whitespace-nowrap max-sm:mr-auto">{plural(count, is_search ? 'result' : 'item')}</span>
+      <span className="text-[0.78571429rem] text-dim font-mono tabular-nums whitespace-nowrap max-sm:mr-auto">{plural(count, is_search ? 'result' : 'item')}</span>
 
       <div className="flex items-center gap-1.5">
         {!is_root(data.href) && !is_search && data.allow_archive && count > 0 && (

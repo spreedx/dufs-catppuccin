@@ -80,7 +80,7 @@ const UploadPanel = ({ items, rate, raised, on_cancel, on_retry, on_dismiss }: U
           <div className="text-xs font-medium truncate" title={items.length === 1 ? first.path : undefined}>
             {title}
           </div>
-          <div className="text-[11px] text-dim font-mono truncate">{detail}</div>
+          <div className="text-[0.78571429rem] text-dim font-mono truncate">{detail}</div>
         </div>
         <button onClick={() => set_open(previous => !previous)} className={cx(btn.ghost, 'w-7 h-7')} aria-label={open ? 'Collapse' : 'Expand'} aria-expanded={open}>
           <ChevronDownIcon className={cx('w-4 h-4 transition-transform duration-200', open && 'rotate-180')} />
@@ -108,7 +108,7 @@ const UploadPanel = ({ items, rate, raised, on_cancel, on_retry, on_dismiss }: U
       {open && (
         <ul className="max-h-64 overflow-auto py-1">
           {items.map(item => (
-            <li key={item.id} className="flex items-center gap-2 px-4 py-1.5 text-[11px] font-mono">
+            <li key={item.id} className="flex items-center gap-2 px-4 py-1.5 text-[0.78571429rem] font-mono">
               <span className="flex-1 truncate" title={item.path}>
                 {item.path}
               </span>

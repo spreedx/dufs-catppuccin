@@ -47,13 +47,13 @@ const Menu = ({ menu, on_close }: MenuPropsType) => {
         }}
         className={cx(
           'w-full flex items-center gap-3 rounded-md text-left cursor-pointer transition-colors duration-100',
-          sheet ? 'h-12 px-3 text-[15px]' : 'h-8 px-2.5 text-[13px]',
+          sheet ? 'h-12 px-3 text-[1.07142857rem]' : 'h-8 px-2.5 text-[0.92857143rem]',
           item.danger ? 'text-red hover:bg-red/10 active:bg-red/10' : 'text-text hover:bg-elevated active:bg-elevated',
         )}
       >
         <span className={cx('shrink-0 flex', item.danger ? 'text-red' : 'text-muted')}>{item.icon}</span>
         <span className="flex-1 truncate">{item.label}</span>
-        {item.hint && <span className="text-dim text-[11px] font-mono">{item.hint}</span>}
+        {item.hint && <span className="text-dim text-[0.78571429rem] font-mono">{item.hint}</span>}
         {item.checked && <CheckIcon className="w-4 h-4 shrink-0 text-accent" />}
       </button>
     ),
@@ -70,7 +70,7 @@ const Menu = ({ menu, on_close }: MenuPropsType) => {
           <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-border" />
           {menu.title && (
             <div className="px-3 pb-2 mb-1 border-b border-border">
-              <div className="font-mono text-[13px] font-medium truncate">{menu.title}</div>
+              <div className="font-mono text-[0.92857143rem] font-medium truncate">{menu.title}</div>
               {menu.subtitle && <div className="text-xs text-muted mt-0.5">{menu.subtitle}</div>}
             </div>
           )}
@@ -94,12 +94,12 @@ const Menu = ({ menu, on_close }: MenuPropsType) => {
         role="menu"
         onMouseDown={event => event.stopPropagation()}
         style={{ left: position.left, top: position.top, opacity: position.ready ? 1 : 0 }}
-        className="absolute min-w-[200px] max-w-[280px] bg-surface border border-border rounded-xl p-1 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.5)] animate-[pop_140ms_cubic-bezier(0.23,1,0.32,1)]"
+        className="absolute min-w-[14.28571429rem] max-w-[20rem] bg-surface border border-border rounded-xl p-1 shadow-[0_0.85714286rem_2.85714286rem_-0.57142857rem_rgba(0,0,0,0.5)] animate-[pop_140ms_cubic-bezier(0.23,1,0.32,1)]"
       >
         {menu.title && (
           <div className="px-2.5 pt-1.5 pb-2 mb-1 border-b border-border">
             <div className="font-mono text-xs font-medium truncate">{menu.title}</div>
-            {menu.subtitle && <div className="text-[11px] text-muted mt-0.5">{menu.subtitle}</div>}
+            {menu.subtitle && <div className="text-[0.78571429rem] text-muted mt-0.5">{menu.subtitle}</div>}
           </div>
         )}
         {items}

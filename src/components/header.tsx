@@ -46,9 +46,9 @@ const Header = ({ data, route, theme, search_ref, on_navigate, theme_choice, on_
                   event.currentTarget.value = '';
                   event.currentTarget.blur();
                 }}
-                className="peer w-full h-9 pl-9 pr-9 bg-surface border border-border rounded-lg text-[13px] text-text outline-none transition-colors focus:border-accent placeholder:text-dim [&::-webkit-search-cancel-button]:hidden"
+                className="peer w-full h-9 pl-9 pr-9 bg-surface border border-border rounded-lg text-[0.92857143rem] text-text outline-none transition-colors focus:border-accent placeholder:text-dim [&::-webkit-search-cancel-button]:hidden"
               />
-              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-dim border border-border rounded px-1.5 py-px max-sm:hidden peer-focus:hidden pointer-events-none">
+              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[0.71428571rem] font-mono text-dim border border-border rounded px-1.5 py-px max-sm:hidden peer-focus:hidden pointer-events-none">
                 /
               </kbd>
             </form>

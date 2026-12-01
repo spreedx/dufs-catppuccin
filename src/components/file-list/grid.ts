@@ -1,6 +1,9 @@
 import { cx } from '../../common';
 
 const grid = (selecting: boolean) =>
-  cx('grid items-center gap-x-3 sm:grid-cols-[22px_minmax(0,1fr)_120px_84px_104px]', selecting ? 'grid-cols-[22px_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto_36px]');
+  cx(
+    'grid items-center gap-x-3 sm:grid-cols-[1.57142857rem_minmax(0,1fr)_8.57142857rem_6rem_7.42857143rem]',
+    selecting ? 'grid-cols-[1.57142857rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto_2.57142857rem]',
+  );
 
 export { grid };

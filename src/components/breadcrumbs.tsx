@@ -13,7 +13,7 @@ const Crumb = ({ url, current, label, children, on_navigate }: CrumbPropsType) =
       if (!current) on_navigate(url);
     }}
     className={cx(
-      'flex items-center h-7 max-sm:h-10 px-2 rounded-md text-[13px] font-mono transition-colors duration-100 min-w-0',
+      'flex items-center h-7 max-sm:h-10 px-2 rounded-md text-[0.92857143rem] font-mono transition-colors duration-100 min-w-0',
       current ? 'text-text font-medium' : 'text-muted hover:text-text hover:bg-surface',
     )}
   >
@@ -41,14 +41,14 @@ const Breadcrumbs = ({ href, query, on_navigate }: BreadcrumbsPropsType) => {
           <li key={crumb.url} className="flex items-center shrink-0 min-w-0">
             <ChevronRightIcon className="w-3.5 h-3.5 text-dim shrink-0" />
             <Crumb url={crumb.url} current={index === trail.length - 1 && !query} on_navigate={on_navigate}>
-              <span className="truncate max-w-[40vw] sm:max-w-[240px]">{crumb.name}</span>
+              <span className="truncate max-w-[40vw] sm:max-w-[17.14285714rem]">{crumb.name}</span>
             </Crumb>
           </li>
         ))}
         {query && (
           <li className="flex items-center shrink-0">
             <ChevronRightIcon className="w-3.5 h-3.5 text-dim shrink-0" />
-            <span className="flex items-center gap-1.5 pl-2 pr-1 h-7 rounded-md bg-accent-dim text-accent text-[13px] font-mono">
+            <span className="flex items-center gap-1.5 pl-2 pr-1 h-7 rounded-md bg-accent-dim text-accent text-[0.92857143rem] font-mono">
               “{query}”
               <button onClick={() => on_navigate(route_url(here, {}))} className="w-5 h-5 inline-flex items-center justify-center rounded hover:bg-accent/20 cursor-pointer" aria-label="Clear search">
                 <XIcon className="w-3 h-3" />

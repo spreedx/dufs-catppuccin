@@ -4,7 +4,7 @@ const Footer = () => {
   if (!config.footer) return null;
   const { text, label, href } = config.footer;
   return (
-    <footer className="wrap py-8 text-center text-[11px] text-dim font-mono">
+    <footer className="wrap py-8 text-center text-[0.78571429rem] text-dim font-mono">
       {text.split('♥').map((part, index) => (
         <span key={index}>
           {index > 0 && (

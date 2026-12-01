@@ -6,7 +6,7 @@ import type { ConfirmDialogPropsType } from '../../types';
 const ConfirmDialog = ({ title, message, confirm_label, danger, extra, on_confirm, on_cancel }: ConfirmDialogPropsType) => (
   <Dialog
     title={title}
-    icon={danger ? <AlertIcon className="w-[18px] h-[18px] text-red" /> : undefined}
+    icon={danger ? <AlertIcon className="w-[1.28571429rem] h-[1.28571429rem] text-red" /> : undefined}
     on_close={on_cancel}
     footer={
       <>
@@ -20,7 +20,7 @@ const ConfirmDialog = ({ title, message, confirm_label, danger, extra, on_confir
       </>
     }
   >
-    <div className="text-muted text-[13px] leading-relaxed break-words">{message}</div>
+    <div className="text-muted text-[0.92857143rem] leading-relaxed break-words">{message}</div>
   </Dialog>
 );
 

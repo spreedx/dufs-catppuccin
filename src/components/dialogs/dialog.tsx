@@ -16,7 +16,7 @@ const Dialog = ({ title, icon, children, footer, on_close }: DialogPropsType) =>
       >
         <div className="flex items-center gap-2.5 mb-3">
           {icon}
-          <h2 className="font-semibold text-[15px]">{title}</h2>
+          <h2 className="font-semibold text-[1.07142857rem]">{title}</h2>
         </div>
         {children}
         <div className="flex justify-end gap-2 mt-5">{footer}</div>
