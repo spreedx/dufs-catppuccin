@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '../common';
 import { useEscape } from '../hooks';
+import { CheckIcon } from './icons';
 import type { MenuPropsType } from '../types';
 
 const MARGIN = 8;
@@ -38,7 +39,8 @@ const Menu = ({ menu, on_close }: MenuPropsType) => {
     ) : (
       <button
         key={index}
-        role="menuitem"
+        role={item.checked === undefined ? 'menuitem' : 'menuitemradio'}
+        aria-checked={item.checked}
         onClick={() => {
           on_close();
           item.on_select();
@@ -52,6 +54,7 @@ const Menu = ({ menu, on_close }: MenuPropsType) => {
         <span className={cx('shrink-0 flex', item.danger ? 'text-red' : 'text-muted')}>{item.icon}</span>
         <span className="flex-1 truncate">{item.label}</span>
         {item.hint && <span className="text-dim text-[11px] font-mono">{item.hint}</span>}
+        {item.checked && <CheckIcon className="w-4 h-4 shrink-0 text-accent" />}
       </button>
     ),
   );

@@ -2,7 +2,7 @@ import type { ReactNode, RefObject } from 'react';
 import type { IndexDataType, PathEntryType } from './dufs';
 import type { FileKindType, SortKeyType, SortType } from './files';
 import type { RouteType } from './route';
-import type { CreateKindType, MenuStateType, ModalType, PositionType, ThemeType, ToastType } from './ui';
+import type { CreateKindType, FlavourType, MenuStateType, ModalType, PositionType, ThemeChoiceType, ToastType } from './ui';
 import type { UploadItemType, UploadJobType } from './uploads';
 
 type AppPropsType = { issue?: string };
@@ -18,10 +18,11 @@ type LogoPropsType = { className?: string };
 type HeaderPropsType = {
   data: IndexDataType;
   route: RouteType;
-  theme: ThemeType;
+  theme: FlavourType;
+  theme_choice: ThemeChoiceType;
   search_ref: RefObject<HTMLInputElement | null>;
   on_navigate: (url: string) => void;
-  on_toggle_theme: () => void;
+  on_theme_menu: (x: number, y: number) => void;
   on_account: (x: number, y: number) => void;
   on_sign_in: () => void;
 };

@@ -1,4 +1,5 @@
-export { appearance_css, apply_appearance, choose_theme } from './appearance';
+export { appearance_css, apply_appearance, choose_theme, current_flavour, theme_choice } from './appearance';
+export { CATPPUCCIN, FLAVOURS, palette_of, SYSTEM_DARK, SYSTEM_LIGHT } from './catppuccin';
 export { btn, cx } from './classes';
 export { copy_text } from './clipboard';
 export { indent } from './editor';

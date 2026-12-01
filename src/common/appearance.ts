@@ -1,5 +1,6 @@
 import { safe } from 'safe-wrapper';
-import type { ConfigType, PaletteType, ThemeModeType, ThemeType } from '../types';
+import type { ConfigType, FlavourType, PaletteType, ThemeChoiceType, ThemeModeType } from '../types';
+import { SYSTEM_DARK, SYSTEM_LIGHT, flavour_css, is_choice, is_flavour } from './catppuccin';
 
 const APPEARANCE_KEY = 'strata-appearance';
 const THEME_KEY = 'strata-theme';
@@ -20,7 +21,8 @@ const family = (stack: string, weights: string) => {
   return `family=${encodeURIComponent(name).replace(/%20/g, '+')}:wght@${weights}`;
 };
 
-const appearance_css = ({ colors, fonts }: ConfigType) => `:root{${variables(colors.dark, 12)};--font-sans:${fonts.sans};--font-mono:${fonts.mono}}:root.light{${variables(colors.light, 8)}}`;
+const appearance_css = ({ colors, fonts }: ConfigType) =>
+  `:root{${variables(colors.dark, 12)};--font-sans:${fonts.sans};--font-mono:${fonts.mono}}:root.light{${variables(colors.light, 8)}}${flavour_css()}`;
 
 const fonts_url = ({ fonts }: ConfigType) => `https://fonts.googleapis.com/css2?${family(fonts.sans, '400;500;600')}&${family(fonts.mono, '400;500')}&display=swap`;
 
@@ -33,22 +35,39 @@ const element = <Tag extends 'style' | 'link'>(tag: Tag, id: string): HTMLElemen
   return created;
 };
 
-const show_theme = (theme: ThemeType) => document.documentElement.classList.toggle('light', theme === 'light');
+let default_mode: ThemeModeType = 'system';
 
-const choose_theme = (theme: ThemeType) => {
-  show_theme(theme);
-  safe(() => localStorage.setItem(THEME_KEY, theme))();
+const current_flavour = (): FlavourType => {
+  const { flavour } = document.documentElement.dataset;
+  return is_flavour(flavour) ? flavour : SYSTEM_DARK;
+};
+
+const theme_choice = (): ThemeChoiceType => {
+  const [, chosen] = safe(() => localStorage.getItem(THEME_KEY))();
+  if (is_choice(chosen)) return chosen;
+  // 'light' and 'dark' were stored by the original light/dark toggle
+  if (chosen === 'light') return SYSTEM_LIGHT;
+  if (chosen === 'dark') return SYSTEM_DARK;
+  return default_mode === 'system' ? 'system' : default_mode === 'light' ? SYSTEM_LIGHT : SYSTEM_DARK;
+};
+
+const resolve_choice = (choice: ThemeChoiceType): FlavourType => (choice !== 'system' ? choice : matchMedia(PREFERS_LIGHT).matches ? SYSTEM_LIGHT : SYSTEM_DARK);
+
+const show_theme = (flavour: FlavourType) => {
+  document.documentElement.dataset.flavour = flavour;
+};
+
+const choose_theme = (choice: ThemeChoiceType) => {
+  safe(() => localStorage.setItem(THEME_KEY, choice))();
+  show_theme(resolve_choice(choice));
 };
 
 const apply_theme = (mode: ThemeModeType) => {
+  default_mode = mode;
   safe(() => localStorage.setItem(DEFAULT_THEME_KEY, mode))();
-  const follow = () => {
-    const [, chosen] = safe(() => localStorage.getItem(THEME_KEY))();
-    if (chosen) return;
-    show_theme(mode === 'system' ? (matchMedia(PREFERS_LIGHT).matches ? 'light' : 'dark') : mode);
-  };
+  const follow = () => show_theme(resolve_choice(theme_choice()));
   follow();
-  if (mode === 'system') matchMedia(PREFERS_LIGHT).addEventListener('change', follow);
+  matchMedia(PREFERS_LIGHT).addEventListener('change', follow);
 };
 
 const apply_appearance = (config: ConfigType, icon: string) => {
@@ -66,4 +85,4 @@ const apply_appearance = (config: ConfigType, icon: string) => {
   fonts.href = fonts_url(config);
 };
 
-export { appearance_css, apply_appearance, choose_theme };
+export { appearance_css, apply_appearance, choose_theme, current_flavour, theme_choice };

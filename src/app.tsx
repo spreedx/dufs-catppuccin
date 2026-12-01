@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { safe } from 'safe-wrapper';
 import {
+  CATPPUCCIN,
+  FLAVOURS,
+  SYSTEM_DARK,
+  SYSTEM_LIGHT,
   absolute_url,
   base_name,
   btn,
@@ -17,6 +21,7 @@ import {
   is_root,
   jobs_from_drop,
   jobs_from_input,
+  palette_of,
   parent_url,
   plural,
   route_url,
@@ -72,7 +77,7 @@ const App = ({ issue }: AppPropsType) => {
   const on_discard = useCallback((action: () => void) => set_modal({ kind: 'discard', action }), []);
   const on_directory_change = useCallback(() => reset_selection.current(), []);
   const { data, route, route_ref, loading, navigate, refresh, guard, set_dirty, discard, replace_index } = useNavigation({ notify, on_directory_change, on_discard });
-  const { theme, toggle_theme } = useTheme();
+  const { theme, choice: theme_choice, select_theme } = useTheme();
   const { sort, change_sort } = useSort();
   const paths = useMemo(() => sort_paths(data.paths ?? [], sort), [data.paths, sort]);
   const { selected, selecting, set_selecting, toggle, toggle_all, clear_selection } = useSelection(paths);
@@ -289,6 +294,32 @@ const App = ({ issue }: AppPropsType) => {
   const account_menu = (x: number, y: number) =>
     set_menu({ x, y, title: data.user ?? '', subtitle: 'signed in · can upload & delete', items: [{ label: 'sign out', icon: <LogOutIcon className={ICON} />, on_select: sign_out }] });
 
+  const swatch = (background: string, ring: string) => <span className="w-4 h-4 rounded-full border-2" style={{ background, borderColor: ring }} />;
+
+  const theme_menu = (x: number, y: number) =>
+    set_menu({
+      x,
+      y,
+      title: 'Theme',
+      subtitle: 'Catppuccin',
+      items: [
+        {
+          label: 'System',
+          hint: `${CATPPUCCIN[SYSTEM_LIGHT].name} / ${CATPPUCCIN[SYSTEM_DARK].name}`,
+          icon: swatch(`linear-gradient(135deg, ${palette_of(SYSTEM_LIGHT).surface} 50%, ${palette_of(SYSTEM_DARK).surface} 50%)`, palette_of(theme).border),
+          checked: theme_choice === 'system',
+          on_select: () => select_theme('system'),
+        },
+        { kind: 'sep' },
+        ...FLAVOURS.map(flavour => ({
+          label: CATPPUCCIN[flavour].name,
+          icon: swatch(palette_of(flavour).surface, palette_of(flavour).accent),
+          checked: theme_choice === flavour,
+          on_select: () => select_theme(flavour),
+        })),
+      ],
+    });
+
   const selected_entries = paths.filter(entry => selected.has(entry.name));
   const selected_size = selected_entries.reduce((sum, entry) => sum + (is_dir(entry) ? 0 : entry.size), 0);
   const preview_index = preview_entry ? files.findIndex(file => file.name === preview_entry.name) : -1;
@@ -337,9 +368,10 @@ const App = ({ issue }: AppPropsType) => {
         data={data}
         route={route}
         theme={theme}
+        theme_choice={theme_choice}
         search_ref={search_ref}
         on_navigate={navigate}
-        on_toggle_theme={toggle_theme}
+        on_theme_menu={theme_menu}
         on_account={account_menu}
         on_sign_in={() => set_modal({ kind: 'login' })}
       />

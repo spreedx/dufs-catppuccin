@@ -8,7 +8,7 @@
     </noscript>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="color-scheme" content="dark light">
-    <script>try { var mode = localStorage.getItem('strata-theme') || localStorage.getItem('strata-default-theme') || '__DEFAULT_THEME__'; if (mode === 'system') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; if (mode === 'light') document.documentElement.classList.add('light'); var css = localStorage.getItem('strata-appearance'); if (css) { var style = document.createElement('style'); style.id = 'strata-appearance'; style.textContent = css; document.head.appendChild(style) } } catch (e) { }</script>
+    <script>var flavour = '__DEFAULT_THEME__'; try { var mode = localStorage.getItem('strata-theme') || localStorage.getItem('strata-default-theme') || flavour; flavour = mode; var css = localStorage.getItem('strata-appearance'); if (css) { var style = document.createElement('style'); style.id = 'strata-appearance'; style.textContent = css; document.head.appendChild(style) } } catch (e) { } try { if (flavour === 'system') flavour = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { } if (flavour === 'light') flavour = 'latte'; if (['latte', 'frappe', 'macchiato', 'mocha'].indexOf(flavour) < 0) flavour = 'frappe'; document.documentElement.setAttribute('data-flavour', flavour);</script>
   </head>
 
   <body>

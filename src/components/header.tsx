@@ -1,9 +1,9 @@
-import { anchor_of, base_name, btn, cx, dir_url, home_url, is_root, route_url } from '../common';
-import { LoginIcon, MoonIcon, SearchIcon, SunIcon, UserIcon } from './icons';
+import { CATPPUCCIN, anchor_of, base_name, btn, cx, dir_url, home_url, is_root, palette_of, route_url } from '../common';
+import { ChevronDownIcon, LoginIcon, SearchIcon, UserIcon } from './icons';
 import { Logo } from './logo';
 import type { HeaderPropsType } from '../types';
 
-const Header = ({ data, route, theme, search_ref, on_navigate, on_toggle_theme, on_account, on_sign_in }: HeaderPropsType) => {
+const Header = ({ data, route, theme, search_ref, on_navigate, theme_choice, on_theme_menu, on_account, on_sign_in }: HeaderPropsType) => {
   const here = dir_url(data.href);
   return (
     <header className="sticky top-0 z-20 h-14 bg-bg/80 backdrop-blur-xl border-b border-border">
@@ -56,8 +56,16 @@ const Header = ({ data, route, theme, search_ref, on_navigate, on_toggle_theme, 
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <button onClick={on_toggle_theme} className={cx(btn.ghost, btn.icon)} aria-label={`switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} title="toggle theme">
-            {theme === 'dark' ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
+          <button
+            onClick={event => on_theme_menu(...anchor_of(event))}
+            className={cx(btn.ghost, 'max-sm:w-9 max-sm:h-9 sm:px-2')}
+            aria-haspopup="menu"
+            aria-label={`Theme: ${theme_choice === 'system' ? `System (${CATPPUCCIN[theme].name})` : CATPPUCCIN[theme].name}`}
+            title="Theme"
+          >
+            <span className="w-3.5 h-3.5 rounded-full border-2 shrink-0" style={{ background: palette_of(theme).surface, borderColor: palette_of(theme).accent }} />
+            <span className="max-sm:hidden">{theme_choice === 'system' ? 'System' : CATPPUCCIN[theme].name}</span>
+            <ChevronDownIcon className="w-3 h-3 max-sm:hidden" />
           </button>
           {data.user ? (
             <button
