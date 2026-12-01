@@ -56,9 +56,9 @@ import {
   UploadPanel,
 } from './components';
 import { config } from './config';
-import { ReadOnlyCredentials } from './errors';
+import { ReadOnlyCredentials, RequestFailed } from './errors';
 import { useDrop, useEscape, useNavigation, useSelection, useShortcuts, useSort, useTheme, useToast, useUploads } from './hooks';
-import { clear_credentials, create_folder, encode_credentials, fetch_hash, fetch_index, move_entry, remove_entry, set_credentials, write_file } from './services';
+import { clear_credentials, create_folder, encode_credentials, fetch_hash, fetch_index, forget_browser_login, move_entry, remove_entry, set_credentials, write_file } from './services';
 import type { AppPropsType, CreateKindType, MenuItemType, MenuStateType, ModalType, PathEntryType, UploadJobType } from './types';
 
 const ICON = 'w-4 h-4';
@@ -255,9 +255,14 @@ const App = ({ issue }: AppPropsType) => {
     notify(`Signed in as ${fresh.user}`, 'success');
   };
 
-  const sign_out = () => {
+  const sign_out = async () => {
+    const { user } = data;
     clear_credentials();
     clear_selection();
+    if (user) await forget_browser_login(home_url(), user);
+    const [error, fresh] = await safe(fetch_index)(home_url(), '');
+    if (error instanceof RequestFailed && error.status === 401) return location.replace(home_url());
+    if (fresh?.user) return notify("Couldn't sign out: the browser kept your login. Close the browser to sign out.", 'error');
     void refresh();
     notify('Signed out');
   };
@@ -291,7 +296,7 @@ const App = ({ issue }: AppPropsType) => {
     });
 
   const account_menu = (x: number, y: number) =>
-    set_menu({ x, y, title: data.user ?? '', subtitle: 'Signed in · can upload & delete', items: [{ label: 'Sign out', icon: <LogOutIcon className={ICON} />, on_select: sign_out }] });
+    set_menu({ x, y, title: data.user ?? '', subtitle: 'Signed in · can upload & delete', items: [{ label: 'Sign out', icon: <LogOutIcon className={ICON} />, on_select: () => void sign_out() }] });
 
   const swatch = (background: string, ring: string) => <span className="w-4 h-4 rounded-full border-2" style={{ background, borderColor: ring }} />;
 
