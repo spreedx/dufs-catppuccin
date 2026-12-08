@@ -24,6 +24,8 @@ type ThemeModeType = 'dark' | 'light' | 'system' | FlavourType;
 
 type LogoType = { tones: string[]; file: string | null };
 
+type SignOutType = { url: string; redirect: string };
+
 type ConfigType = {
   title: string;
   theme: ThemeModeType;
@@ -32,6 +34,7 @@ type ConfigType = {
   colors: { dark: PaletteType; light: PaletteType };
   logo: LogoType;
   upload: UploadConfigType;
+  sign_out: SignOutType | false;
 };
 
 type ResolvedConfigType = { config: ConfigType; issues: string[] };
@@ -44,6 +47,7 @@ type OverridesType = {
   colors?: { dark?: Partial<PaletteType>; light?: Partial<PaletteType> };
   logo?: string[] | string;
   upload?: Partial<UploadConfigType>;
+  sign_out?: Partial<SignOutType> | false;
 };
 
-export type { ConfigType, FontsType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, ThemeModeType, UploadConfigType };
+export type { ConfigType, FontsType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, SignOutType, ThemeModeType, UploadConfigType };

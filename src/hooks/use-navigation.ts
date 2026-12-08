@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { safe } from 'safe-wrapper';
 import { location_key, read_route, route_url } from '../common';
+import { config } from '../config';
 import { RequestFailed } from '../errors';
 import { clear_credentials, fetch_index, get_credentials, initial_index } from '../services';
 import type { IndexDataType, LocationType, NavigateOptionsType, NavigationOptionsType, RouteType } from '../types';
@@ -36,6 +37,7 @@ const useNavigation = ({ notify, on_directory_change, on_discard }: NavigationOp
         if (data) cache.current.set(key, data);
         if (id !== sequence.current) return;
         if (data) return set_view({ key, data });
+        if (error instanceof RequestFailed && error.status === 401 && config.sign_out) return location.reload();
         if (error instanceof RequestFailed && error.status === 401 && get_credentials()) {
           clear_credentials();
           cache.current.clear();

@@ -19,7 +19,10 @@ const forget_browser_login = (url: string, user: string) =>
     xhr.send();
   });
 
+// sign-in handled in front of dufs (a reverse proxy with its own login): ask it to end the session
+const end_site_session = (url: string) => fetch(url, { method: 'POST', credentials: 'same-origin' });
+
 const auth_fetch = (url: string, init: RequestInit = {}, credentials = get_credentials()) =>
   fetch(url, { ...init, headers: { ...(init.headers as Record<string, string>), ...auth_headers(credentials) } });
 
-export { auth_fetch, auth_headers, clear_credentials, encode_credentials, forget_browser_login, get_credentials, set_credentials };
+export { auth_fetch, auth_headers, clear_credentials, encode_credentials, end_site_session, forget_browser_login, get_credentials, set_credentials };

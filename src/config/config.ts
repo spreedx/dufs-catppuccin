@@ -1,5 +1,5 @@
 import { logo_tones } from '../common';
-import type { ConfigType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, ThemeModeType } from '../types';
+import type { ConfigType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, SignOutType, ThemeModeType } from '../types';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -46,7 +46,10 @@ const DEFAULTS: ConfigType = {
   },
   logo: { tones: ['#451a03', '#78350f', '#b45309', '#f59e0b', '#fde68a', '#fef3c7'], file: null },
   upload: { chunk_size: 64 * 1024 * 1024 },
+  sign_out: false,
 };
+
+const SIGN_OUT: SignOutType = { url: '', redirect: '' };
 
 const is_object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const is_text = (value: unknown): value is string => typeof value === 'string' && !!value.trim();
@@ -100,6 +103,14 @@ const resolve = (input: unknown): ResolvedConfigType => {
     return auto;
   };
 
+  const sign_out = (value: unknown): SignOutType | false => {
+    if (value === undefined || value === false) return false;
+    const entries = section(value, SIGN_OUT, 'sign_out');
+    if (is_text(entries.url) && is_text(entries.redirect)) return { url: entries.url, redirect: entries.redirect };
+    issues.push('sign_out (must be false, or { "url", "redirect" } with two non-empty strings)');
+    return false;
+  };
+
   const root = section(input, DEFAULTS, '');
   const fonts = section(root.fonts, DEFAULTS.fonts, 'fonts');
   const colors = section(root.colors, DEFAULTS.colors, 'colors');
@@ -118,12 +129,21 @@ const resolve = (input: unknown): ResolvedConfigType => {
     colors: { dark, light: palette(colors.light, DEFAULTS.colors.light, 'colors.light') },
     logo: brand(root.logo, dark.accent),
     upload: { chunk_size: pick(upload.chunk_size, DEFAULTS.upload.chunk_size, is_chunk, 'upload.chunk_size', `must be a whole number of bytes, at least ${MINIMUM_CHUNK}`) },
+    sign_out: sign_out(root.sign_out),
   };
 
   return { config, issues };
 };
 
-const defaults_file = (): OverridesType => ({ title: DEFAULTS.title, theme: DEFAULTS.theme, footer: DEFAULTS.footer, fonts: DEFAULTS.fonts, logo: AUTO_LOGO, upload: DEFAULTS.upload });
+const defaults_file = (): OverridesType => ({
+  title: DEFAULTS.title,
+  theme: DEFAULTS.theme,
+  footer: DEFAULTS.footer,
+  fonts: DEFAULTS.fonts,
+  logo: AUTO_LOGO,
+  upload: DEFAULTS.upload,
+  sign_out: DEFAULTS.sign_out,
+});
 
 const config: ConfigType = structuredClone(DEFAULTS);
 

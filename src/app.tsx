@@ -59,7 +59,19 @@ import {
 import { config } from './config';
 import { ReadOnlyCredentials, RequestFailed } from './errors';
 import { useDrop, useEscape, useNavigation, useSelection, useShortcuts, useSort, useTheme, useToast, useUploads } from './hooks';
-import { clear_credentials, create_folder, encode_credentials, fetch_hash, fetch_index, forget_browser_login, move_entry, remove_entry, set_credentials, write_file } from './services';
+import {
+  clear_credentials,
+  create_folder,
+  encode_credentials,
+  end_site_session,
+  fetch_hash,
+  fetch_index,
+  forget_browser_login,
+  move_entry,
+  remove_entry,
+  set_credentials,
+  write_file,
+} from './services';
 import type { AppPropsType, CreateKindType, MenuItemType, MenuStateType, ModalType, PathEntryType, UploadJobType } from './types';
 
 const ICON = 'w-4 h-4';
@@ -260,6 +272,10 @@ const App = ({ issue }: AppPropsType) => {
     const { user } = data;
     clear_credentials();
     clear_selection();
+    if (config.sign_out) {
+      await safe(end_site_session)(config.sign_out.url);
+      return location.assign(config.sign_out.redirect);
+    }
     if (user) await forget_browser_login(home_url(), user);
     const [error, fresh] = await safe(fetch_index)(home_url(), '');
     if (error instanceof RequestFailed && error.status === 401) return location.replace(home_url());
